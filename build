@@ -147,10 +147,20 @@ esac
 
 # Make it happen
 
-if [ "$(id -u)" -ne 0 ]
+# If the user can't run docker directly, use sudo.
+if ! docker ps > /dev/null 2>&1
 then
-    SUDO=sudo
+    if [ "$(id -u)" -ne 0 ]
+    then
+	if ! sudo -v > /dev/null 2>&1
+	then
+	    die "User '${USER}' must be in the docker group or able to run sudo."
+	fi
+	SUDO="sudo -n"
+	printf "\nUsing sudo for build.  You may be prompted for a password.\n\n"
+    fi
 fi
+
 
 STATUS=0
 ${ECHO} ${SUDO} docker run \

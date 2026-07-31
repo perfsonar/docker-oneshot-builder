@@ -5,8 +5,8 @@ Docker container images that do builds in a directory shared from the
 host system.  This activity is referred to as a _Docker One-Shot
 Build_ or _DOSB_.
 
-The use case for DOSBs is to enable full builds on Jenkins build hosts
-without contaminating them.
+The use case for DOSBs is to enable full builds on build hosts without
+contaminating them.
 
 
 ## Preparing to Build
@@ -28,7 +28,7 @@ repository into a directory and checking out a specific branch:
 
 ```
 $ git clone https://github.com/some-org/kafoobulator.git
-$ git -C some-repo checkout 1.2.3
+$ git -C kafoobulator checkout 1.2.3
 ```
 
 

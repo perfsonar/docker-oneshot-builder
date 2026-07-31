@@ -30,10 +30,13 @@ ifndef CONTAINER_IMAGE
 endif
 
 
-ifneq ($(shell id -u),0)
-  DOCKER=sudo docker
-else
+ifeq ($(shell docker ps > /dev/null 2>&1 ; echo $$?),0)
   DOCKER=docker
+else
+  ifneq ($(shell sudo -v > /dev/null 2>&1 ; echo $$?),0)
+    $(error User '$(USER)' must be in the docker group or able to run sudo)
+  endif
+  DOCKER=sudo docker
 endif
 
 

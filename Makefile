@@ -26,7 +26,7 @@
 # ----- NO USER-SERVICEABLE PARTS BELOW THIS LINE -----
 
 ifndef CONTAINER_IMAGE
-  CONTAINER_FROM=almalinux:8
+  CONTAINER_FROM:=ubuntu:latest
 endif
 
 

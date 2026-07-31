@@ -9,4 +9,5 @@ apt-get -y install \
 	make \
 	procps \
 	sudo \
-	systemd
+	systemd \
+	systemd-sysv

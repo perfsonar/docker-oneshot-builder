@@ -1,4 +1,4 @@
-ARG FROM=almalinux:latest
+ARG FROM=ubuntu:latest
 FROM ${FROM}
 
 VOLUME /build
